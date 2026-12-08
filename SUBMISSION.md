@@ -51,17 +51,10 @@
 
 目前没有作者在现场用手机实拍的截图或视频，上表如实标注，不把模拟输入当作实拍。
 
-### 5. 与 #184 的关系
+### 5. 和 #184 的区别
 
-| | 本帖 #226 出片搭子 | #184 开口泰·安心游泰国 |
-|---|---|---|
-| 场景 | 到了景点怎么拍、拍完怎么挑图写文案 | 泰国自由行全程的安全与语言 |
-| 在线入口 | https://bianzithai.pages.dev/pian | https://bianzithai.pages.dev/trip |
-| 代码仓库 | [bianzigege/chupian-dazi](https://github.com/bianzigege/chupian-dazi) | [bianzigege/kaikoutai-anxin](https://github.com/bianzigege/kaikoutai-anxin) |
-| 演示视频 | chupian-dazi release v1.0 | kaikoutai-anxin release v1.0 |
-| 接口 | `/api/pian/*` | `/api/trip/*` |
-
-两件是同一作者（主要提交人 @bianzigege，团队「辫子」）的不同作品，材料和入口各自独立。两者共用同一个站点域名、同一个百炼账户和同一份飞猪曼谷快照。按大赛规则，同一团队最多登记 1 份奖品，以组委会的安排为准。
+- #184 开口泰·安心游泰国：泰国自由行全程的安全和语言。
+- 本作品 出片搭子：到了景点之后怎么拍，拍完怎么挑图、写文案。
 
 ---
 
@@ -70,7 +63,6 @@
 - 团队名称：辫子
 - 主要提交人 GitHub ID（仅 1 位，必填）：@bianzigege
 - 其他成员（可选，仅用于署名）：无
-- 说明：同一作者另有一件参赛作品 #184「开口泰·安心游泰国」。两件是不同场景的独立作品；按大赛规则，同一团队最多登记 1 份奖品。
 
 ## 旅行场景与目标用户
 
