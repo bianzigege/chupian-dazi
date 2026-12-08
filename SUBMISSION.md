@@ -4,6 +4,67 @@
 
 在线体验：https://bianzithai.pages.dev/pian （手机浏览器打开，免登录）
 
+## 补充材料（2026-12-08，按初评公告要求补齐）
+
+初评公告里本作品标注了 ★（材料核验中）。以下是按组委会在本帖的提醒逐项补齐的内容，原有正文未删改，全部保留在下方。
+
+### 1. 最终版本（已锁定）
+
+- 作品的最终版本 = 代码仓库 [`bianzigege/chupian-dazi`](https://github.com/bianzigege/chupian-dazi) 的提交 [`9d59527`](https://github.com/bianzigege/chupian-dazi/commit/9d59527)，提交日期 **2026-11-20**，早于 11 月 29 日的作品更新截止。
+- 11 月 20 日之后，页面、接口和机位数据都没有再改动。2026-12-08 核对：线上 `pian.html`、`data/pian/spots.json` 与该提交逐字节一致。
+- 本次补充只新增了这一节说明文字和一张入口二维码图片（仓库里 `9d59527` 之后的提交只包含这两样），没有改动作品本身。
+
+### 2. 手机体验入口
+
+<img src="https://raw.githubusercontent.com/bianzigege/chupian-dazi/main/screenshots/qr-pian.png" width="180" alt="出片搭子手机入口二维码">
+
+- 网址：https://bianzithai.pages.dev/pian ，手机相机或浏览器扫上面的二维码即可，**不需要登录、不需要安装、不需要自备 API Key**。
+- 请用手机浏览器（Safari / Chrome）打开；微信内置浏览器里相机和定位可能用不了。
+- 最短体验路径（约 1 分钟，没在泰国、手边没照片也能走完）：
+  1. 首页点「郑王庙」→ 看规矩和 3 张机位卡；
+  2. 点「举起手机，帮我看构图」→ 对着任意景物按「帮我看看」，或点「没在现场？用示例图试试」；
+  3. 返回首页点「已经拍完了？挑图 + 写文案」→ 选 2–9 张照片，或点「用 5 张示例图试试」。
+
+### 3. 2026-12-08 线上复测记录（阿里云百炼实时输出）
+
+以下两次调用是 2026-12-08 18:19（曼谷时间）对线上接口的真实请求，输入是示例图片，输出原样摘录：
+
+| 功能 | 模型 | 耗时 | 百炼返回（摘录） |
+|---|---|---|---|
+| 看构图 `POST /api/pian/look` | qwen3-vl-plus | 4.6 秒 | 我看到：郑王庙主塔夜景，两侧配殿亮灯，地面反光，左上角有树枝遮挡；3 分；建议：往塔方向走近3步，手机放低15度朝上拍；左手拨开左上角树枝，让塔尖完整露出；检查塔尖是否被切掉，若切了就再退半步 |
+| 挑图 + 文案 `POST /api/pian/pick` | qwen3-vl-plus → qwen3.8-flash | 13.9 秒 | 5 张里选出第 1、5、2 张；封面理由：主体突出、黄金灯光+倒影构图完美，小红书封面吸睛首选；标题之一：曼谷三日，把寺庙走了一遍🛕 |
+
+百炼调用的代码位置，可直接核对：[`functions/api/pian/look.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/api/pian/look.js)、[`functions/api/pian/pick.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/api/pian/pick.js)、[`functions/_lib/bailian.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/_lib/bailian.js)（OpenAI 兼容接口 `/compatible-mode/v1/chat/completions`）。
+
+**关于可用性的说明**：12 月 4 日的每日自检发现百炼文本模型返回「免费额度用完」（控制台里该模型的「用完即停」开关导致，不是代码问题），当天已关闭该开关并恢复，今天（12 月 8 日）复测正常。如果评审在 12 月 4 日之前体验时遇到「挑图 + 文案」失败，烦请重新体验一次。
+
+### 4. 哪些是百炼实时输出、哪些是飞猪历史快照、哪些是模拟演示
+
+| 内容 | 性质 | 说明 |
+|---|---|---|
+| 看构图的分数、建议、规矩提醒 | **百炼实时输出** | 每次现场请求 qwen3-vl-plus，结果每次可能不同 |
+| 挑图的排序和理由、小红书标题 / 正文 / 话题 | **百炼实时输出** | qwen3-vl-plus 看图，qwen3.8-flash 写文案 |
+| 18 张机位卡、拍照规矩 | 作者整理的固定内容 | 不是 AI 生成，也不是实时数据 |
+| 景点、门票、游船、酒店及参考价 | **飞猪历史快照** | 2026-10-16 用飞猪 flyai 推广者正式接口采集，页面标有采集日期；实时价格和库存以跳转后的飞猪页面为准 |
+| 「演示：模拟走到郑王庙」 | **模拟演示** | 模拟定位；人在曼谷并开启定位时由真实位置触发 |
+| 「用示例图试试」、截图和视频里的取景画面与照片 | **模拟输入** | 输入用的是飞猪景点图片，页面和视频里都有标注；AI 对这些图片的输出是实时的 |
+
+目前没有作者在现场用手机实拍的截图或视频，上表如实标注，不把模拟输入当作实拍。
+
+### 5. 与 #184 的关系
+
+| | 本帖 #226 出片搭子 | #184 开口泰·安心游泰国 |
+|---|---|---|
+| 场景 | 到了景点怎么拍、拍完怎么挑图写文案 | 泰国自由行全程的安全与语言 |
+| 在线入口 | https://bianzithai.pages.dev/pian | https://bianzithai.pages.dev/trip |
+| 代码仓库 | [bianzigege/chupian-dazi](https://github.com/bianzigege/chupian-dazi) | [bianzigege/kaikoutai-anxin](https://github.com/bianzigege/kaikoutai-anxin) |
+| 演示视频 | chupian-dazi release v1.0 | kaikoutai-anxin release v1.0 |
+| 接口 | `/api/pian/*` | `/api/trip/*` |
+
+两件是同一作者（主要提交人 @bianzigege，团队「辫子」）的不同作品，材料和入口各自独立。两者共用同一个站点域名、同一个百炼账户和同一份飞猪曼谷快照。按大赛规则，同一团队最多登记 1 份奖品，以组委会的安排为准。
+
+---
+
 ## 团队 / 作者与奖品领取人
 
 - 团队名称：辫子
