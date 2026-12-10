@@ -1,10 +1,10 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>出片搭子 · 到了就知道怎么拍</title>
-<meta name="description" content="到了景点不知道怎么拍？出片搭子告诉你站哪、拍什么、几点光线好，举起手机帮你看构图，拍完帮你挑图写小红书文案。">
+<meta name="description" content="到了景点不知道怎么拍？出片搭子告诉你站哪、拍什么、几点光线好，举起手机帮你看构图，拍完帮你挑图写小红书文案，再压上地名花字。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="出片搭子：到了就知道怎么拍">
-<meta property="og:description" content="曼谷机位卡、举起手机看构图、挑图写文案。阿里云百炼 + 飞猪真实商品。">
+<meta property="og:description" content="曼谷机位卡、举起手机看构图、挑图写文案、地名花字。阿里云百炼 + 飞猪真实商品。">
 <meta property="og:url" content="https://bianzithai.pages.dev/pian">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6EDDC" media="(prefers-color-scheme: light)">
@@ -37,7 +37,7 @@
 html, body { margin: 0; min-height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1.25; text-wrap: balance; margin: 0; }
 p { margin: 0; }
@@ -63,6 +63,8 @@ p { margin: 0; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .step { background: var(--surface); border-radius: 14px; padding: 12px 10px; box-shadow: var(--shadow); font-size: 13px; color: var(--muted); }
 .step b { display: block; font-family: var(--f-display); font-weight: 500; font-size: 15px; color: var(--ink); }
+.steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 480px) { .steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .step i { font-style: normal; font-family: var(--f-hand); font-size: 22px; color: var(--accent); line-height: 1; }
 .sec h2 { font-size: 20px; margin-bottom: 10px; }
 .spots { display: grid; gap: 12px; }
@@ -101,7 +103,11 @@ p { margin: 0; }
               linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,.45) 33.2% 33.5%, transparent 33.5% 66.5%, rgba(255,255,255,.45) 66.5% 66.8%, transparent 66.8%); }
 .cam .brief { position: absolute; left: 8px; right: 8px; top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(20,22,46,.72); color: #FFF6E6; font-size: 13px; }
 .cam .tag { position: absolute; left: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(20,22,46,.72); color: #fff; font-size: 13px; }
-.cam .busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,22,46,.45); color: #fff; font-size: 16px; }
+.cam .busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,22,46,.65); color: #fff; font-size: 16px; }
+/* File inputs stay in the tab order and the accessibility tree; the label around them is the visible button. */
+label.btn { position: relative; }
+.vh { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; overflow: hidden; }
+label.btn:has(> .vh:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .advice { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
 .advice.ok { background: var(--leaf-soft); }
 .dots { display: inline-flex; gap: 4px; vertical-align: middle; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--gold); }
@@ -131,6 +137,24 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
 .modal .x { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; border: 0; background: var(--surface); border-radius: 50%; width: 44px; height: 44px; font-size: 22px; box-shadow: var(--shadow); }
 .modal .alert-k { justify-self: start; font-size: 15px; font-weight: 600; color: var(--on-accent); background: var(--accent); padding: 4px 14px; border-radius: 999px; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40; padding: 8px 16px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 14px; }
+/* 地名花字. The heavy condensed face is the phone's own (iPhone, Mac, Windows); nothing is downloaded. */
+@font-face { font-family: "Sweep"; src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"), local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"), local("AvenirNextCondensed-Heavy"), local("Avenir Next Condensed Heavy"), local("Impact"), local("RobotoCondensed-Bold"), local("Roboto Condensed Bold"); }
+.st-stage { position: relative; border-radius: 16px; overflow: hidden; background: var(--sunk); min-height: 220px; display: grid; place-items: center; }
+.st-stage img { display: block; width: 100%; height: auto; }
+.st-empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+.st-busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,22,46,.65); color: #fff; }
+.st-panel { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.st-panel fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.st-panel legend { font-family: var(--f-display); font-weight: 500; font-size: 16px; padding: 0; margin-bottom: 4px; }
+.st-panel input[type=text] { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: inherit; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.seg span { display: inline-block; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.seg input:checked + span { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pk .btn { margin-top: 6px; }
+.st-panel p:empty { display: none; }
 @media (prefers-reduced-motion: no-preference) { .btn, .spot, .tool { transition: transform .12s; } .btn:active, .spot:active, .tool:active { transform: scale(.98); } }
 </style>
 <div class="flag"></div>
@@ -141,6 +165,11 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const app = $("#app");
   const IN_WX = /MicroMessenger/i.test(navigator.userAgent);
+  // Where a finished picture can be saved (地名花字): WeChat, LINE and other app WebViews only allow a long press,
+  // iPhone Safari puts downloads into the Files app. Same rules as 3d.html.
+  const UA = navigator.userAgent, IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const IN_WV = !IN_WX && (/\bLine\/|; wv\)|FBA[NV]|FB_IAB|Instagram|musical_ly|Bytedance|aweme|xhsdiscover|Weibo|DingTalk|NewsArticle|\bQQ\//i.test(UA) || (IOS && !/Safari\//.test(UA)));
+  const PRESS = IN_WX || IN_WV;
   let UID = "";
   try { UID = localStorage.getItem("kaikou-pian-uid") || ""; if (!UID) { UID = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("kaikou-pian-uid", UID); } } catch (e) { UID = "anon"; }
   function track(ev, k, ok) {
@@ -210,13 +239,14 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
         ${sticker("camera")}
         <h1>出片搭子</h1>
         <span class="slogan">到了就知道怎么拍</span>
-        <p>站哪、拍什么、几点光线好，先给你看。举起手机帮你看构图，拍完帮你挑图、写小红书文案。</p>
+        <p>站哪、拍什么、几点光线好，先给你看。举起手机帮你看构图，拍完帮你挑图、写小红书文案，再压上地名花字。</p>
       </header>
       ${IN_WX ? `<div class="err">微信里相机和定位可能用不了：点右上角「···」→「在浏览器打开」。</div>` : ""}
-      <div class="steps">
+      <div class="steps four">
         <div class="step"><i>1</i><b>看机位卡</b>去之前知道拍哪几张</div>
         <div class="step"><i>2</i><b>举手机</b>AI 看着画面告诉你怎么挪</div>
         <div class="step"><i>3</i><b>挑图文案</b>选出 3 张，文案直接复制</div>
+        <div class="step"><i>4</i><b>加花字</b>压上地名，存到相册</div>
       </div>
       <section class="geo">
         <b>走到机位附近提醒我</b>
@@ -238,8 +268,9 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
           </a>`).join("")}</div>
       </section>
       <a class="tool" href="#/pick"><b>已经拍完了？挑图 + 写文案 ›</b><span class="muted small">选 2–9 张照片，AI 挑出最该发的 3 张，写好标题、正文和话题。</span></a>
+      <a class="tool" href="#/stamp"><b>给照片加地名花字 ›</b><span class="muted small">环绕大字、弧形大字、小标签、票根角标。AI 找主体和空位，字绕开主体，生成的图可以存到相册。</span></a>
       <a class="tool" href="trip"><b>还没订行程？安心游泰国 ›</b><span class="muted small">飞猪真实行程，每一站的泰语和防坑提醒。</span></a>
-      <p class="privacy"><b>说明</b>：机位和规矩是作者在曼谷整理的，不写开放时间和票价，以现场和飞猪页面为准。看构图、挑图时，照片会发给阿里云百炼处理，用完就丢，我们不保存；定位只在你的手机上计算。为防止被刷，服务器只记 IP 和调用次数。</p>`;
+      <p class="privacy"><b>说明</b>：机位和规矩是作者在曼谷整理的，不写开放时间和票价，以现场和飞猪页面为准。看构图、挑图、加花字时，照片会先在手机上缩小，只把缩小的副本发给阿里云百炼处理，用完就丢，我们不保存；定位只在你的手机上计算。为防止被刷，服务器只记 IP 和调用次数；另有匿名使用统计（用一个随机编号区分设备），只记用了哪个功能、哪个地点，不记照片和文字。</p>`;
   }
 
   function shopHTML(s) {
@@ -277,7 +308,8 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
           <div class="row"><a class="btn primary" href="#/look/${s.id}/${i}">举起手机，帮我看构图</a></div>
         </article>`).join("")}
       ${shopHTML(s)}
-      <a class="tool" href="#/pick"><b>拍完了？挑图 + 写文案 ›</b><span class="muted small">选 2–9 张，AI 挑出 3 张，写好小红书文案。</span></a>`;
+      <a class="tool" href="#/pick"><b>拍完了？挑图 + 写文案 ›</b><span class="muted small">选 2–9 张，AI 挑出 3 张，写好小红书文案。</span></a>
+      <a class="tool" href="#/stamp/${s.id}"><b>给照片压上「${esc(EN[s.id] || s.name)}」 ›</b><span class="muted small">地名花字：环绕大字、小标签、票根角标，生成后存到相册。</span></a>`;
   }
 
   function adviceHTML() {
@@ -307,7 +339,7 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
       </div>
       <div class="row" style="justify-content:center">
         <button class="btn primary big" data-act="look" ${UI.lookBusy ? "disabled" : ""}>${UI.shot ? "再看一次" : "帮我看看"}</button>
-        <label class="btn"><input type="file" id="lookfile" accept="image/*" capture="environment" hidden>用相册 / 系统相机</label>
+        <label class="btn"><input type="file" id="lookfile" accept="image/*" capture="environment" class="vh">用相册 / 系统相机</label>
         ${!UI.shot ? `<button class="btn navy" id="autobtn" data-act="auto">连续看：边挪边看</button>` : ""}
         <button class="btn" data-act="speak" aria-pressed="${UI.speak}">念给我听：${UI.speak ? "开" : "关"}</button>
         ${samplePic(s) ? `<button class="btn" data-act="looksample" ${UI.lookBusy ? "disabled" : ""}>没在现场？用示例图试试</button>` : ""}
@@ -324,7 +356,7 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
       <div class="topbar"><a class="back" href="#/">‹ 首页</a><h2>挑图 + 写文案</h2></div>
       <p class="muted">选 2–9 张同一趟拍的照片。AI 先看每张拍到了什么、哪里有问题，挑出最该发的 3 张并排好顺序，再只用照片里看得到的内容写文案。</p>
       <div class="row">
-        <label class="btn primary big"><input type="file" id="pickfile" accept="image/*" multiple hidden>${n ? "重新选照片" : "选照片"}</label>
+        <label class="btn primary big"><input type="file" id="pickfile" accept="image/*" multiple class="vh">${n ? "重新选照片" : "选照片"}</label>
         ${n ? `<span class="chip">已选 ${n} 张</span>` : ""}
         ${!n && FZ ? `<button class="btn" data-act="picksample">手边没照片？用 5 张示例图试试</button>` : ""}
       </div>
@@ -338,7 +370,7 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
       ${UI.pickErr ? `<div class="err">${esc(UI.pickErr)}</div>` : ""}
       ${r ? `
         <section class="sec"><h2>发这 ${r.top.length} 张</h2>
-          <div class="picks">${r.top.map((i, k) => { const p = r.photos.find(x => x.i === i) || {}; return `<div class="pk"><img src="${UI.picks[i - 1]}" alt=""><div><b>${k === 0 ? "封面" : "第 " + (k + 1) + " 张"} · 原第 ${i} 张</b><p>${esc(p.what || "")}</p><p class="muted small">${esc(k === 0 && r.cover_why ? r.cover_why : p.good || "")}</p></div></div>`; }).join("")}</div>
+          <div class="picks">${r.top.map((i, k) => { const p = r.photos.find(x => x.i === i) || {}; return `<div class="pk"><img src="${UI.picks[i - 1]}" alt=""><div><b>${k === 0 ? "封面" : "第 " + (k + 1) + " 张"} · 原第 ${i} 张</b><p>${esc(p.what || "")}</p><p class="muted small">${esc(k === 0 && r.cover_why ? r.cover_why : p.good || "")}</p><button class="btn" data-act="stfrompick" data-i="${i}" aria-label="给${k === 0 ? "封面" : "第 " + (k + 1) + " 张"}（原第 ${i} 张）加地名花字">给这张加地名花字</button></div></div>`; }).join("")}</div>
           ${r.photos.filter(p => !r.top.includes(p.i) && p.bad).length ? `<p class="muted small" style="margin-top:10px">没选的：${r.photos.filter(p => !r.top.includes(p.i) && p.bad).map(p => `第 ${p.i} 张（${esc(p.bad)}）`).join("；")}</p>` : ""}
         </section>
         <section class="sec"><h2>文案</h2>
@@ -352,16 +384,344 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
         </section>` : ""}`;
   }
 
+  // ---------- 地名花字 ----------
+  // Lettering on the traveller's own photo: the place name wrapped around the subject, an arc, a caption or a ticket
+  // stub. 百炼 only sees a small copy to say where the subject is and where there is room; the drawing happens here.
+  const EN = { arun: "WAT ARUN", palace: "GRAND PALACE", pho: "WAT PHO", saket: "GOLDEN MOUNT", paknam: "WAT PAKNAM", river: "CHAO PHRAYA" };
+  const BKK = { id: "bkk", name: "曼谷", th: "กรุงเทพฯ", poi: "" };
+  const ST = { img: null, place: "arun", style: "sweep", word: "place", pos: "auto", custom: "", ai: null, why: "", sample: false, url: null, blob: null, busy: false, err: null, seq: 0, drawSeq: 0, loadTok: 0, durl: "" };
+  const ST_CV = document.createElement("canvas");
+  const stPlaces = () => [...D.spots, BKK];
+  const stPlace = () => stPlaces().find(p => p.id === ST.place) || D.spots[0];
+  const shortZh = p => String(p.name || "").split(" · ")[0];
+  const stCustom = () => ST.custom.normalize("NFKC").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const enName = () => stCustom() || EN[ST.place] || "BANGKOK";
+  const bigText = () => ST.word === "city" ? "BANGKOK" : ST.word.startsWith("ai") && ST.ai ? ST.ai.lines[+ST.word.slice(2)] || enName() : enName();
+  const stFile = () => `chupian-${enName().toLowerCase().replace(/\s+/g, "-")}.jpg`;
+  const canShare = () => { try { return !!(ST.blob && navigator.canShare && navigator.canShare({ files: [new File([ST.blob], stFile(), { type: "image/jpeg" })] })); } catch (e) { return false; } };
+  function wordsOpts() {
+    const opts = [["place", enName()], ...(enName() === "BANGKOK" || stCustom() ? [] : [["city", "BANGKOK"]]), ...((ST.ai && ST.ai.lines) || []).map((l, i) => ["ai" + i, l])];
+    if (!opts.some(o => o[0] === ST.word)) ST.word = "place";
+    return opts;
+  }
+  const wordsHTML = () => wordsOpts().map(([v, t]) => `<label><input type="radio" name="stword" value="${v}" ${ST.word === v ? "checked" : ""}><span>${esc(t)}${v.startsWith("ai") ? " · AI" : ""}</span></label>`).join("");
+  // Where the finished image can be saved. App browsers (WeChat, LINE, other in-app WebViews) only allow a long press
+  // on the picture; iPhone Safari puts a download into the Files app, so the photo library goes through share or a long press.
+  const saveHint = () => PRESS ? "长按上面的图片保存到相册；长按没反应就点右上角「···」→「在浏览器打开」。"
+    : IOS ? (canShare() ? "存进相册：点「存到相册 / 分享」→「存储图像」，或长按上面的图片 →「存储到照片」。" : "存进相册：长按上面的图片 →「存储到照片」。") : "";
+  const lumOf = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  // The accent comes from the photo; on the cream ticket a light one (gold, yellow) would all but vanish.
+  const readableOn = (fg, bg) => { try { const a = lumOf(fg), b = lumOf(bg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 3 ? fg : "#C5283D"; } catch (e) { return "#C5283D"; } };
+  function viewStamp() {
+    const seg = (name, cur, list) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${cur === v ? "checked" : ""}><span>${esc(t)}</span></label>`).join("");
+    return `
+      <div class="topbar"><a class="back" href="#/">‹ 首页</a><h2>地名花字</h2></div>
+      <p class="muted">给照片压上地名：环绕大字、弧形大字、小标签、票根角标。AI 先看主体在哪、哪里有空位，字绕开主体。图在你手机上生成，可以存到相册。</p>
+      <div class="st-stage"><div class="st-empty" id="stempty">先选一张照片</div><img id="stout" alt="加了地名花字的照片" hidden><div class="st-busy" id="stbusy" hidden>AI 正在找空位…</div></div>
+      <div class="row">
+        <label class="btn primary big"><input type="file" id="stfile" accept="image/*" class="vh"><span id="stfiletxt">选照片</span></label>
+        <button class="btn" data-act="stsample" hidden>手边没照片？用示例图</button>
+        <a class="btn navy" id="stsave" data-act="stsave" hidden>保存图片</a>
+        <button class="btn" id="stshare" data-act="stshare" hidden>分享</button>
+      </div>
+      <p class="muted small" id="stsavehint" hidden></p>
+      <p class="muted small" id="stsample" hidden></p>
+      <div class="err" id="sterr" role="alert" hidden></div>
+      <section class="st-panel">
+        <fieldset><legend>在哪拍的</legend>
+          <div class="seg">${seg("stplace", ST.place, stPlaces().map(p => [p.id, shortZh(p)]))}</div>
+          <input type="text" id="stcustom" maxlength="24" value="${esc(ST.custom)}" placeholder="不在列表里？自己写英文地名，比如 CHIANG MAI" aria-label="自己写英文地名" aria-describedby="stcustomtip" autocomplete="off" autocapitalize="characters">
+          <p class="muted small" id="stcustomtip" aria-live="polite"></p>
+        </fieldset>
+        <fieldset><legend>样式</legend>
+          <div class="seg">${seg("ststyle", ST.style, [["sweep", "环绕大字"], ["arc", "弧形大字"], ["label", "小标签"], ["ticket", "票根角标"]])}</div>
+        </fieldset>
+        <fieldset id="stwordsf"><legend>大字写什么</legend><div class="seg" id="stwords"></div></fieldset>
+        <fieldset><legend>放哪里</legend>
+          <div class="seg" id="stpos">${seg("stpos", ST.pos, [["auto", "AI 找空位"], ["top", "上方"], ["bottom", "下方"]])}</div>
+          <p class="muted small" id="stwhy" role="status"></p>
+        </fieldset>
+      </section>
+      <p class="privacy">选照片后，只有缩小的副本会发给阿里云百炼找主体和空位，用完就丢，我们不保存；原图只在你的手机上加工。</p>`;
+  }
+  // The stamp view is updated in place, so typing a custom name or switching styles never loses focus.
+  function stPaint() {
+    if (view !== "stamp") return;
+    const out = $("#stout"), empty = $("#stempty"), src = PRESS && ST.durl ? ST.durl : ST.url;   // long press in app browsers needs a data: image
+    if (out) { out.hidden = !ST.url; if (src && out.getAttribute("src") !== src) out.src = src; }
+    if (empty) empty.hidden = !!(ST.url || ST.img);
+    const busy = $("#stbusy"); if (busy) busy.hidden = !ST.busy;
+    const er = $("#sterr"); if (er) { er.hidden = !ST.err; er.textContent = ST.err || ""; }
+    const sb = $('[data-act="stsample"]'); if (sb) sb.hidden = !FZ;
+    const sn = $("#stsample"); if (sn) { sn.hidden = !(ST.sample && ST.img); const t = "这是示例图片（飞猪的景点图），不是游客实拍" + (ST.ai ? `；花字的位置${(ST.ai.lines || []).length ? "和短句" : ""}是 AI 针对它现场给的。` : "。"); if (sn.textContent !== t) sn.textContent = t; }
+    const ft = $("#stfiletxt"); if (ft) ft.textContent = ST.img ? "换一张" : "选照片";
+    const w = $("#stwords");
+    if (w) {
+      const key = JSON.stringify(wordsOpts());
+      if (w.dataset.k !== key) {                                         // rebuild only when the options change, and keep keyboard focus
+        const f = w.contains(document.activeElement) ? document.activeElement.value : "";
+        w.innerHTML = wordsHTML(); w.dataset.k = key;
+        if (f) { const t = w.querySelector(`input[value="${f}"]`) || w.querySelector("input:checked"); if (t) t.focus(); }
+      }
+      w.querySelectorAll("input").forEach(r => { r.checked = r.value === ST.word; });
+    }
+    const pos = $("#stpos"); if (pos) pos.hidden = ST.style === "sweep";      // 环绕大字 places itself
+    const wf = $("#stwordsf"); if (wf) wf.hidden = ST.style === "label" || ST.style === "ticket";   // these two always show the place name
+    const why = $("#stwhy"); if (why) { const t = ST.busy ? "AI 正在找空位…" : ST.why || (ST.style === "sweep" && ST.img ? "环绕大字会自己绕开主体。" : ""); if (why.textContent !== t) why.textContent = t; }
+    const tip = $("#stcustomtip"); if (tip) { const m = ST.custom.trim() && !stCustom() ? "只认英文字母和数字，中文、泰文画不上去，图上先用上面选的地名。" : ""; if (tip.textContent !== m) tip.textContent = m; }
+    const share = !!ST.url && !PRESS && canShare();
+    const sv = $("#stsave"); if (sv) { sv.hidden = !ST.url || PRESS; if (ST.url) { sv.href = ST.url; sv.download = stFile(); } sv.textContent = IOS ? "存到「文件」" : "保存图片"; sv.className = IOS && share ? "btn" : "btn navy"; }
+    const sh = $("#stshare"); if (sh) { sh.hidden = !share; sh.textContent = IOS ? "存到相册 / 分享" : "分享"; sh.className = IOS ? "btn navy" : "btn"; }
+    const hint = $("#stsavehint"); if (hint) { const t = ST.url ? saveHint() : ""; hint.hidden = !t; if (hint.textContent !== t) hint.textContent = t; }
+  }
+  function decodeImg(src) {
+    return new Promise((res, rej) => {
+      const im = new Image(), url = src instanceof Blob ? URL.createObjectURL(src) : src;
+      if (!(src instanceof Blob)) { im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; }
+      im.onload = () => { if (src instanceof Blob) URL.revokeObjectURL(url); res(im); };
+      im.onerror = () => { if (src instanceof Blob) URL.revokeObjectURL(url); rej(new Error("这张图打不开，换一张试试")); };
+      im.src = url;
+    });
+  }
+  function smallOf(im, max, q) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(1, max / Math.max(iw, ih));
+    const c = document.createElement("canvas"); c.width = Math.round(iw * k); c.height = Math.round(ih * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", q);
+  }
+  // Show the default layout at once, then ask 百炼 where the subject is; a slow or failed call costs nothing.
+  // Nothing about the current photo is touched until the new one has decoded: a file the browser cannot open
+  // (HEIC on Chrome, a broken download) leaves the current image, its AI answer and its labels as they were.
+  async function stLoad(src, sample) {
+    const tok = ++ST.loadTok;
+    ST.err = null; stPaint();
+    let im;
+    try { im = await decodeImg(src); } catch (e) { if (tok === ST.loadTok) { ST.err = e.message; stPaint(); } return; }
+    if (tok !== ST.loadTok) return;
+    const seq = ++ST.seq;                                                // from here the previous photo's AI answer no longer applies
+    ST.ai = null; ST.why = ""; ST.sample = !!sample; ST.img = im; ST.busy = true; stPaint();
+    await stDraw();
+    if (seq === ST.seq) stAsk(seq);
+  }
+  async function stAsk(seq) {
+    if (seq !== ST.seq) return;
+    let image = null;
+    try { image = smallOf(ST.img, 900, .8); } catch (e) {}
+    if (!image) { ST.busy = false; ST.why = "这张图没法发给 AI，先按默认位置放"; stPaint(); return; }
+    try {
+      const j = await post("/api/pian/stamp", { image, place: shortZh(stPlace()) });
+      if (seq !== ST.seq) return;
+      ST.ai = j; ST.why = `AI：${j.subject}；${j.why}`; track("pian_stamp", ST.place, true);
+    } catch (e) {
+      if (seq !== ST.seq) return;
+      ST.why = navigator.onLine === false ? "现在没网，先按默认位置放。" : `${e.message}，先按默认位置放`; track("pian_stamp", ST.place, false);
+    }
+    ST.busy = false; stPaint(); stDraw();
+  }
+  function rrect(g, x, y, w, h, r) {
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  // drawing
+  const FD = '"Mitr", "PingFang SC", sans-serif', FT = '"Sarabun", "Thonburi", sans-serif', FH = '"Caveat", "Mitr", cursive';
+  function spaced(g, text, gap) { const ws = [...text].map(ch => g.measureText(ch).width); return { ws, total: ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1) }; }
+  // Letters set along a circle. up=true: an arch (centre below the text); up=false: a smile (centre above).
+  function arcText(g, text, cx, cy, R, gap, up) {
+    const { ws, total } = spaced(g, text, gap);
+    let a = -total / 2 / R;
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    [...text].forEach((ch, i) => {
+      const w = ws[i], mid = a + w / 2 / R;
+      g.save();
+      if (up) { g.translate(cx + R * Math.sin(mid), cy - R * Math.cos(mid)); g.rotate(mid); }
+      else { g.translate(cx + R * Math.sin(mid), cy + R * Math.cos(mid)); g.rotate(-mid); g.textBaseline = "top"; }
+      g.fillText(ch, 0, 0); g.restore();
+      a += (w + gap) / R;
+    });
+    return total;
+  }
+  function fitFont(g, text, weight, family, maxW, start, gapK) {
+    let s = start;
+    for (; s > 12; s -= 2) { g.font = `${weight} ${s}px ${family}`; if (spaced(g, text, s * gapK).total <= maxW) break; }
+    return s;
+  }
+  const today = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())}`; };
+
+  function styleArc(g, W, H, band, light, accent) {
+    const text = bigText(), U = Math.min(W, H);
+    const ink = light ? "#FFFFFF" : "#1E2350";
+    g.fillStyle = ink; g.shadowColor = light ? "rgba(0,0,0,.45)" : "rgba(255,255,255,.5)"; g.shadowBlur = U * .012; g.shadowOffsetY = U * .003;
+    const R = W * 1.05, size = fitFont(g, text, 500, FD, W * .86, U * .19, .04);
+    g.font = `500 ${size}px ${FD}`;
+    const top = band === "top";
+    // The baseline of the middle letter sits near the edge of the band; the ends bend away from the edge.
+    if (top) arcText(g, text, W / 2, H * .06 + size * .95 + R, R, size * .04, true);
+    else arcText(g, text, W / 2, H * .94 - size * 1.02 - R, R, size * .04, false);
+    // A small second line in the handwriting face, tucked on the inside of the curve.
+    const p = stPlace(), sub = stCustom() ? today() : `${p.th}  ·  ${today()}`;
+    const ss = Math.max(16, size * .26);
+    g.font = `400 ${ss}px ${stCustom() ? FD : FT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = light ? "#FFFFFF" : "#1E2350";
+    g.fillText(sub, W / 2, top ? H * .06 + size * 1.55 : H * .94 - size * 1.62);
+    // Accent rule under the sub line.
+    g.shadowColor = "transparent"; g.fillStyle = accent;
+    const rw = W * .12, ry = top ? H * .06 + size * 1.55 + ss * .9 : H * .94 - size * 1.62 - ss * 1.0;
+    g.fillRect(W / 2 - rw / 2, ry, rw, Math.max(3, U * .006));
+  }
+  // 环绕大字: one heavy condensed line wrapped around the subject in a U, the way a cover slogan is set: down one
+  // side, along the bottom, up the other. The curve is two half-ellipses, so an off-centre subject still gets a wide
+  // sweep on its open side. Letters straddle the curve with their tops toward the subject, and short lines hug the
+  // open side instead of sitting centred. Positions are measured along the curve in pixels.
+  const FACE = { ok: false };
+  FACE.ready = (async () => {
+    try { await document.fonts.load('400 80px "Sweep"', "WAT ARUN"); } catch (e) {}
+    const c = document.createElement("canvas").getContext("2d"), t = "WAT ARUN BANGKOK";
+    c.font = '400 80px "Sweep", monospace'; const a = c.measureText(t).width;
+    c.font = '400 80px monospace'; FACE.ok = Math.abs(a - c.measureText(t).width) > 2;
+  })();
+  function styleSweep(g, W, H, ai, light, accent) {
+    const text = bigText(), chars = [...text], n = chars.length, U = Math.min(W, H);
+    const condensed = FACE.ok, squash = condensed ? 1 : .8;           // no condensed face: squeeze Mitr and thicken it
+    const fontAt = sz => condensed ? `400 ${sz}px "Sweep", ${FD}` : `500 ${sz}px ${FD}`;
+    const grow = i => .94 + .16 * (n > 1 ? i / (n - 1) : 0);
+    const advs = sz0 => chars.map((ch, i) => { const sz = sz0 * grow(i); if (ch === " ") return sz * .26; g.font = fontAt(sz); return g.measureText(ch).width * squash + sz * (condensed ? .025 : .1); });   // the fallback outline needs room
+    const sx = (ai.cx == null ? .5 : ai.cx) * W, sy = (ai.cy == null ? .45 : ai.cy) * H;
+    const ex = Math.min(Math.max(sx, W * .3), W * .7), ey = Math.min(Math.max(sy, H * .32), H * .58), T = 1.9;
+    const geo = sz0 => {
+      const big = sz0 * 1.1, ry = H * .975 - ey - big * .5, rxL = ex - big * .36 - W * .01, rxR = W - ex - big * .36 - W * .01;
+      const N = 720, pts = [], cum = [0];
+      for (let k = 0; k <= N; k++) {
+        const t = -T + 2 * T * k / N, rx = t < 0 ? rxL : rxR;
+        pts.push([ex + rx * Math.sin(t), ey + ry * Math.cos(t)]);
+        if (k) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+      }
+      return { ry, rxL, rxR, pts, cum, L: cum[N] };
+    };
+    let size = U * (condensed ? .22 : .2), G = geo(size), ws = advs(size), tot = ws.reduce((a, b) => a + b, 0);
+    for (let k = 0; k < 6 && tot > G.L * .97; k++) { size *= G.L * .97 / tot; G = geo(size); ws = advs(size); tot = ws.reduce((a, b) => a + b, 0); }
+    const pad = size * .3, full = tot > G.L - 2 * pad, climbLeft = G.rxL > G.rxR * 1.15;
+    let d = full ? (G.L - tot) / 2 : climbLeft ? pad : G.L - pad - tot;
+    const at = len => {                                                // arc length → point and heading
+      const { cum, pts } = G; let lo = 0, hi = cum.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < len) lo = m; else hi = m; }
+      const f = Math.min(1, Math.max(0, (len - cum[lo]) / Math.max(1e-6, cum[hi] - cum[lo]))), p = pts[lo], q = pts[hi];
+      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, Math.atan2(q[1] - p[1], q[0] - p[0])];
+    };
+    const ink = light ? "#FFFFFF" : "#1E2350";
+    g.fillStyle = ink; g.strokeStyle = ink; g.lineJoin = "round"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = light ? "rgba(0,0,0,.4)" : "rgba(255,255,255,.55)"; g.shadowBlur = U * .014; g.shadowOffsetY = U * .004;
+    chars.forEach((ch, i) => {
+      const w = ws[i], mid = d + w / 2; d += w;
+      if (ch === " ") return;
+      const [x, y, h] = at(mid), sz = size * grow(i);
+      g.save(); g.translate(x, y); g.rotate(h); g.scale(squash, 1); g.font = fontAt(sz);
+      if (!condensed) { g.lineWidth = sz * .07; g.strokeText(ch, 0, 0); }
+      g.fillText(ch, 0, 0); g.restore();
+    });
+    // Small caption in the top corner away from where the line ends: Thai name, city and date.
+    const p = stPlace(), right = full ? sx < W / 2 : climbLeft, x = right ? W - U * .06 : U * .06, s1 = U * .044, s2 = U * .028;
+    g.textAlign = right ? "right" : "left"; g.textBaseline = "top"; g.shadowBlur = U * .012;
+    let px = null; try { px = g.getImageData(right ? Math.round(W * .6) : 0, 0, Math.round(W * .4), Math.round(H * .16)).data; } catch (e) {}
+    let lum = 100; if (px) { let sum = 0, c = 0; for (let k = 0; k < px.length; k += 4 * 89) { sum += .2126 * px[k] + .7152 * px[k + 1] + .0722 * px[k + 2]; c++; } lum = sum / c; }
+    const capLight = lum < 170; g.fillStyle = capLight ? "#FFFFFF" : "#1E2350"; g.shadowColor = capLight ? "rgba(0,0,0,.5)" : "rgba(255,255,255,.6)";
+    let y = U * .06;
+    g.save(); g.shadowColor = "transparent"; g.fillStyle = accent; const bw = Math.max(4, U * .008); g.fillRect(right ? x + U * .014 : x - U * .014 - bw, y, bw, s1 * 1.25 + s2 * 1.5); g.restore();
+    g.font = `500 ${s1}px ${stCustom() ? FD : FT}`; g.fillText(stCustom() ? enName() : p.th, x, y); y += s1 * 1.3;
+    g.font = `400 ${s2}px ${FD}`; g.fillText(`${stCustom() ? "THAILAND" : "BANGKOK"} · ${today()}`, x, y);
+  }
+  function styleLabel(g, W, H, corner, light, accent) {
+    const U = Math.min(W, H), p = stPlace(), ink = light ? "#FFFFFF" : "#1E2350";
+    const right = corner[1] === "r", bottom = corner[0] === "b";
+    const x = right ? W - U * .07 : U * .07, s1 = U * .058, s2 = U * .034, lh = s1 * 1.18;
+    const lines = [[enName(), `500 ${s1}px ${FD}`], ...(stCustom() ? [] : [[p.th, `500 ${s2 * 1.25}px ${FT}`]]), [`${stCustom() ? "THAILAND" : "BANGKOK"} · ${today()}`, `400 ${s2}px ${FD}`]];
+    const h = lh + (lines.length - 1) * s2 * 1.9;
+    let y = bottom ? H - U * .08 - h : U * .09;
+    g.textAlign = right ? "right" : "left"; g.textBaseline = "top"; g.fillStyle = ink;
+    g.shadowColor = light ? "rgba(0,0,0,.5)" : "rgba(255,255,255,.55)"; g.shadowBlur = U * .01;
+    // A short accent bar on the outer side, like a caption mark.
+    g.save(); g.shadowColor = "transparent"; g.fillStyle = accent; const bw = Math.max(4, U * .009); g.fillRect(right ? x + U * .018 : x - U * .018 - bw, y, bw, h); g.restore();
+    lines.forEach(([t, f], i) => { g.font = f; g.fillText(t, x, y); y += i === 0 ? lh : s2 * 1.9; });
+  }
+  function styleTicket(g, W, H, corner, accent) {
+    const U = Math.min(W, H), p = stPlace();
+    const w = U * .46, h = U * .2, m = U * .05, r = U * .022;
+    const x = corner[1] === "r" ? W - m - w : m, y = corner[0] === "b" ? H - m - h : m;
+    g.save(); g.translate(x + w / 2, y + h / 2); g.rotate((corner[1] === "r" ? 1 : -1) * 3 * Math.PI / 180); g.translate(-w / 2, -h / 2);
+    g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = U * .02; g.shadowOffsetY = U * .006;
+    g.fillStyle = "#FFFBF3"; rrect(g, 0, 0, w, h, r); g.fill(); g.shadowColor = "transparent";
+    // Flag stripe on the left edge, perforation before the stub.
+    const fw = w * .035;
+    g.save(); rrect(g, 0, 0, w, h, r); g.clip();                    // keep the flag stripe inside the rounded corners
+    ["#A51931", "#F4F5F8", "#2D2A4A", "#F4F5F8", "#A51931"].forEach((c, i) => { const hs = [1, 1, 2, 1, 1], tot = 6, y0 = h * hs.slice(0, i).reduce((s, v) => s + v, 0) / tot; g.fillStyle = c; g.fillRect(0, y0, fw, h * hs[i] / tot + 1); });
+    g.restore();
+    const sx = w * .7; g.strokeStyle = "#C9B99A"; g.lineWidth = Math.max(1.5, U * .003); g.setLineDash([U * .012, U * .01]); g.beginPath(); g.moveTo(sx, h * .1); g.lineTo(sx, h * .9); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#1E2350"; g.textBaseline = "top"; g.textAlign = "left";
+    const name = enName(), ns = fitFont(g, name, 500, FD, sx - fw - w * .1, h * .3, .02);
+    g.font = `500 ${ns}px ${FD}`; g.fillText(name, fw + w * .05, h * .16);
+    g.font = `400 ${h * .15}px ${stCustom() ? FD : FT}`; g.fillStyle = "#6B6458"; g.fillText(stCustom() ? "THAILAND" : `${p.th} · ${shortZh(p)}`, fw + w * .05, h * .16 + ns * 1.12);
+    g.font = `400 ${h * .13}px ${FD}`; g.fillText(today(), fw + w * .05, h * .74);
+    g.fillStyle = readableOn(accent, "#FFFBF3"); g.textAlign = "center"; g.font = `500 ${h * .34}px ${FD}`; g.fillText(stCustom() ? "TH" : "BKK", sx + (w - sx) / 2, h * .2);
+    g.fillStyle = "#6B6458"; g.font = `400 ${h * .12}px ${FD}`; g.fillText("THAILAND", sx + (w - sx) / 2, h * .66);
+    g.restore();
+  }
+
+  async function stDraw() {
+    if (!ST.img) return;
+    const seq = ++ST.drawSeq;
+    try { await Promise.all([FACE.ready, document.fonts.load('500 40px "Mitr"'), document.fonts.load('400 40px "Sarabun"', "ก"), document.fonts.load('500 40px "Sarabun"', "ก")]); } catch (e) {}
+    if (seq !== ST.drawSeq) return;                                    // a newer draw is on its way
+    const im = ST.img, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(1, 1800 / Math.max(iw, ih));
+    const W = ST_CV.width = Math.round(iw * k), H = ST_CV.height = Math.round(ih * k);
+    const g = ST_CV.getContext("2d");
+    g.drawImage(im, 0, 0, W, H);
+    const ai = ST.ai || { band: "bottom", corner: "bl", text: "light", accent: "#D99A1E" };
+    const band = ST.pos === "auto" ? ai.band : ST.pos;
+    const corner = ST.pos === "auto" ? ai.corner : (ST.pos === "top" ? "t" : "b") + ai.corner[1];
+    // Light or dark lettering is measured from the pixels under it: the model's own guess was wrong too often.
+    const top0 = ST.style === "ticket" || ST.style === "sweep" ? false : ST.style === "arc" ? band === "top" : corner[0] === "t";
+    let light = true;
+    try {
+      const d = g.getImageData(0, Math.round(top0 ? 0 : H * .62), W, Math.round(H * .38)).data; let sum = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4 * 97) { sum += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; n++; }
+      light = sum / n < 165;
+    } catch (e) { light = ai.text !== "dark"; }
+    // A soft gradient behind the lettering keeps it readable on busy photos without boxing it in.
+    if (ST.style !== "ticket") {
+      const top = ST.style === "sweep" ? false : ST.style === "arc" ? band === "top" : corner[0] === "t";
+      const gr = g.createLinearGradient(0, top ? 0 : H, 0, top ? H * .42 : H * .58);
+      const c = light ? "0,0,0" : "255,255,255";
+      gr.addColorStop(0, `rgba(${c},.38)`); gr.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = gr; g.fillRect(0, top ? 0 : H * .58, W, H * .42);
+    }
+    g.save();
+    if (ST.style === "sweep") styleSweep(g, W, H, ai, light, ai.accent);
+    else if (ST.style === "arc") styleArc(g, W, H, band, light, ai.accent);
+    else if (ST.style === "label") styleLabel(g, W, H, corner, light, ai.accent);
+    else styleTicket(g, W, H, corner, ai.accent);
+    g.restore();
+    const durl = PRESS ? (() => { try { return ST_CV.toDataURL("image/jpeg", .9); } catch (e) { return ""; } })() : "";   // taken now: the shared canvas may be redrawn before toBlob returns
+    let blob = null;
+    try { blob = await new Promise(res => ST_CV.toBlob(res, "image/jpeg", .92)); } catch (e) {}
+    if (seq !== ST.drawSeq) return;
+    if (!blob) { ST.err = "这张图导不出来（可能是图片来源限制），换一张试试"; stPaint(); return; }
+    if (ST.url) URL.revokeObjectURL(ST.url);
+    ST.url = URL.createObjectURL(blob); ST.blob = blob; ST.durl = durl; ST.err = null; stPaint();
+  }
+
   // ---------- router ----------
   let view = "home", args = [];
-  function render() {
+  function render(nav) {
     const h = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     view = h[0] || "home"; args = h.slice(1);
     if (view !== "look") stopCam();
-    app.innerHTML = view === "spot" ? viewSpot(args[0]) : view === "look" ? viewLook(args[0], args[1]) : view === "pick" ? viewPick() : viewHome();
+    // 地名花字 is updated in place: a late result from another page must not rebuild it (focus, an open photo picker).
+    if (!nav && view === "stamp" && $("#stfile")) { stPaint(); return; }
+    if (nav && view === "stamp" && args[0] && args[0] !== ST.place && stPlaces().some(p => p.id === args[0])) { ST.place = args[0]; ST.custom = ""; ST.word = "place"; if (ST.img) stDraw(); }
+    app.innerHTML = view === "spot" ? viewSpot(args[0]) : view === "look" ? viewLook(args[0], args[1]) : view === "pick" ? viewPick() : view === "stamp" ? viewStamp() : viewHome();
     if (view === "look" && !UI.shot) startCam();
+    if (view === "stamp") stPaint();
   }
-  addEventListener("hashchange", () => { stopAuto(); if (window.speechSynthesis) speechSynthesis.cancel(); UI.look = null; UI.lookErr = null; UI.shot = null; UI.lookSample = false; closeModal(); render(); scrollTo(0, 0); });
+  addEventListener("hashchange", () => { stopAuto(); if (window.speechSynthesis) speechSynthesis.cancel(); UI.look = null; UI.lookErr = null; UI.shot = null; UI.lookSample = false; closeModal(); render(true); scrollTo(0, 0); });
 
   // ---------- camera ----------
   let CAM = null;
@@ -478,9 +838,9 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
       return;
     }
     if (act === "picksample") {
-      const urls = D.spots.map(samplePic).filter(Boolean).slice(0, 5);
+      const ss = D.spots.filter(samplePic).slice(0, 5), urls = ss.map(samplePic);
       UI.pickErr = null; b.disabled = true; b.textContent = "正在加载示例图…";
-      try { UI.picks = await Promise.all(urls.map(u => shrink(u, 768, .72))); UI.sample = true; UI.pick = null; UI.note = UI.note || "三天把曼谷的寺庙走了一遍"; }
+      try { UI.picks = await Promise.all(urls.map(u => shrink(u, 768, .72))); UI.pickSrc = urls; UI.sampleIds = ss.map(s => s.id); UI.sample = true; UI.pick = null; UI.note = UI.note || "三天把曼谷的寺庙走了一遍"; }
       catch (er) { UI.pickErr = "示例图没加载出来，再试一次"; }
       render(); return;
     }
@@ -494,6 +854,26 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
       const h = $(".picks"); if (h) h.scrollIntoView({ block: "start", behavior: "smooth" });
       return;
     }
+    if (act === "stsample") {
+      const p = stPlace(), u = samplePic(p.poi ? p : spotOf("arun")); if (!u) return;
+      const t = b.textContent; b.disabled = true; b.textContent = "正在加载示例图…";
+      await stLoad(u, true);
+      b.disabled = false; b.textContent = t; return;
+    }
+    if (act === "stsave") { track("pian_save", ST.place); return; }            // the link itself downloads the image
+    if (act === "stshare") {
+      track("pian_save", "share");
+      try { await navigator.share({ files: [new File([ST.blob], stFile(), { type: "image/jpeg" })] }); } catch (er) {}
+      return;
+    }
+    if (act === "stfrompick") {
+      // The full-size original goes to 地名花字, not the 768-pixel copy the AI saw.
+      const i = +b.dataset.i, src = (UI.pickSrc || [])[i - 1] || UI.picks[i - 1]; if (!src) return;
+      const sid = UI.sample ? (UI.sampleIds || [])[i - 1] : UI.pickSpot;
+      if (sid && stPlaces().some(p => p.id === sid)) { ST.place = sid; ST.custom = ""; ST.word = "place"; }
+      location.hash = "#/stamp";
+      stLoad(src, UI.sample); return;
+    }
     if (act === "copy" && UI.pick) {
       const k = b.dataset.k;
       copyText(k === "all" ? UI.pick.body + "\n\n" + UI.pick.tags.map(t => "#" + t).join(" ") : UI.pick.titles[+k.slice(1)] || "");
@@ -505,21 +885,32 @@ textarea, select { font: inherit; color: inherit; width: 100%; padding: 10px 12p
     if (el.id === "pickfile" && el.files.length) {
       const files = [...el.files].slice(0, 9);
       UI.pick = null; UI.sample = false; UI.pickErr = el.files.length > 9 ? "最多 9 张，只取了前 9 张" : null;
-      try { UI.picks = await Promise.all(files.map(f => shrink(f, 768, .72))); } catch (er) { UI.pickErr = er.message; UI.picks = []; }
+      try { UI.picks = await Promise.all(files.map(f => shrink(f, 768, .72))); UI.pickSrc = files; UI.sampleIds = null; } catch (er) { UI.pickErr = er.message; UI.picks = []; UI.pickSrc = []; }
       render();
     }
     if (el.id === "pspot") UI.pickSpot = el.value;
+    if (el.id === "stfile" && el.files[0]) { const f = el.files[0]; el.value = ""; stLoad(f, false); }
+    if (el.name === "stplace") { ST.place = el.value; ST.custom = ""; ST.word = "place"; const c = $("#stcustom"); if (c) c.value = ""; stPaint(); stDraw(); }
+    if (el.name === "ststyle") { ST.style = el.value; stPaint(); stDraw(); }
+    if (el.name === "stword") { ST.word = el.value; stDraw(); }
+    if (el.name === "stpos") { ST.pos = el.value; stDraw(); }
   });
-  document.addEventListener("input", e => { if (e.target.id === "pnote") UI.note = e.target.value; });
+  function stOnCustom(v) { const was = stCustom(); ST.custom = v; if (stCustom() && stCustom() !== was) ST.word = "place"; stPaint(); stDraw(); }
+  document.addEventListener("input", e => {
+    if (e.target.id === "pnote") UI.note = e.target.value;
+    if (e.target.id === "stcustom" && !e.isComposing) stOnCustom(e.target.value);
+  });
+  document.addEventListener("compositionend", e => { if (e.target.id === "stcustom") stOnCustom(e.target.value); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
   // ---------- boot ----------
   (async () => {
     try { D = await fetch("data/pian/spots.json").then(r => r.json()); }
     catch (e) { app.innerHTML = `<div class="err">数据没加载出来，检查网络后刷新一下。</div>`; return; }
-    render(); track("pian_open");
+    render(true); track("pian_open");
     // 飞猪 snapshot is only needed for the booking links; the cards work without it.
-    try { FZ = await fetch("data/trip/bkk.json").then(r => r.json()); if (view === "spot" || (view === "pick" && !UI.picks.length) || (view === "look" && !UI.shot && !UI.lookBusy)) render(); } catch (e) {}
+    try { FZ = await fetch("data/trip/bkk.json").then(r => r.json()); if (view === "spot" || (view === "pick" && !UI.picks.length) || (view === "look" && !UI.shot && !UI.lookBusy) || (view === "stamp" && !ST.img)) render(); } catch (e) {}
   })();
+  window.__pian = { ST, UI, FACE, stDraw };                          // for automated checks
 })();
 </script>

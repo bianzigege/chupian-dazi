@@ -1,8 +1,8 @@
-# 地名花字（试验版）
+# 地名花字
 
-> 这是试验分支 `pian-next`，**不属于参赛作品「出片搭子」的提交版本**。参赛版本是 main 分支的提交 [`9d59527`](https://github.com/bianzigege/chupian-dazi/commit/9d59527)，评审期间不改动；这个功能计划在评审结束后再考虑并入。
+> 2026-12-08 已并入正式版 `/pian`（入口 `#/stamp`），**不属于参赛内容**。参赛版本是提交 [`9d59527`](https://github.com/bianzigege/chupian-dazi/commit/9d59527)，冻结在 https://bianzithai.pages.dev/pian-v1 。
 
-在线试用：https://bianzithai.pages.dev/pian-next （手机浏览器打开，免登录）
+在线试用：https://bianzithai.pages.dev/pian#/stamp （手机浏览器打开，免登录）。入口有三个：首页「给照片加地名花字」、每个地点页底部、挑图结果里每张照片下的「给这张加地名花字」（会把原图带过去，不是给 AI 看的缩小副本）。
 
 给旅行照片压上地名花字。阿里云百炼 `qwen3-vl-plus` 先看照片：主体在哪、哪一侧更空、取一个照片里的强调色，再起两句贴合画面的英文短句。排版和出图都在手机上用 canvas 完成；只有缩小的副本会发给百炼，用完就丢，不保存。
 
@@ -15,16 +15,17 @@
 | 小标签 | 角落三行小字：英文地名、泰文地名、城市和日期 |
 | 票根角标 | 米色小票根，带泰国国旗色条、地名、日期和「BKK」 |
 
-大字可以选地名、`BANGKOK`，或者 AI 起的短句；也可以自己输入英文地名。白字还是深色字由页面按照片像素亮度判断。
+大字可以选地名、`BANGKOK`，或者 AI 起的短句；也可以自己输入英文地名。小标签和票根角标只显示地名。白字还是深色字由页面按照片像素亮度判断。
 
 ## 文件
 
 ```
-pian-next.html                试验页面（原生 HTML/JS + canvas），路径 /pian-next
-functions/api/next/stamp.js   POST /api/next/stamp：百炼看图，返回主体位置、空位、强调色和两句短句
+pian.html                     #/stamp 页面，和出片搭子其他功能在同一个单页里
+functions/api/pian/stamp.js   POST /api/pian/stamp：百炼看图，返回主体位置、空位、强调色和两句短句
+pian-next.html                原来的试验页，现在跳转到 /pian#/stamp
 ```
 
-接口复用 main 分支里的 `functions/_lib/bailian.js`（百炼调用、按 IP 限流，共用「看构图」的额度）和 `functions/_lib/pian.js`，这两个文件在本分支没有改动。
+接口复用 `functions/_lib/bailian.js`（百炼调用、按 IP 限流，共用「看构图」的额度）和 `functions/_lib/pian.js`，这两个文件没有改动。
 
 ## 字体
 

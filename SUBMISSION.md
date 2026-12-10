@@ -2,23 +2,23 @@
 
 **出片搭子**：到了就知道怎么拍
 
-在线体验：https://bianzithai.pages.dev/pian （手机浏览器打开，免登录）
+在线体验（参赛版本）：https://bianzithai.pages.dev/pian-v1 （手机浏览器打开，免登录）
 
 ## 补充材料（2026-12-08，按初评公告要求补齐）
 
-初评公告里本作品标注了 ★（材料核验中）。以下是按组委会在本帖的提醒逐项补齐的内容，原有正文未删改，全部保留在下方。
+初评公告里本作品标注了 ★（材料核验中）。以下是按组委会在本帖的提醒逐项补齐的内容。原有正文保留在下方，只把其中的体验入口改成了参赛版本的冻结地址（见第 1 条）。
 
 ### 1. 最终版本（已锁定）
 
 - 作品的最终版本 = 代码仓库 [`bianzigege/chupian-dazi`](https://github.com/bianzigege/chupian-dazi) 的提交 [`9d59527`](https://github.com/bianzigege/chupian-dazi/commit/9d59527)，提交日期 **2026-11-20**，早于 11 月 29 日的作品更新截止。
-- 11 月 20 日之后，页面、接口和机位数据都没有再改动。2026-12-08 核对：线上 `pian.html`、`data/pian/spots.json` 与该提交逐字节一致。
-- 本次补充只新增了这一节说明文字和一张入口二维码图片（仓库里 `9d59527` 之后的提交只包含这两样），没有改动作品本身。
+- **评审请用冻结地址 https://bianzithai.pages.dev/pian-v1**：页面与 `9d59527` 逐字节一致，它调用的看构图、挑图接口和机位数据也都和该提交一致。
+- 12 月 8 日起，正式地址 `/pian` 合并了截止后新做的「地名花字」功能（给照片压上地名）。这部分**不属于参赛内容**，请不要计入评审；对应的代码改动都在仓库里 `9d59527` 之后的提交中，可以逐项查看。
 
 ### 2. 手机体验入口
 
-<img src="https://raw.githubusercontent.com/bianzigege/chupian-dazi/main/screenshots/qr-pian.png" width="180" alt="出片搭子手机入口二维码">
+<img src="https://raw.githubusercontent.com/bianzigege/chupian-dazi/main/screenshots/qr-pian-v1.png" width="180" alt="出片搭子参赛版本入口二维码">
 
-- 网址：https://bianzithai.pages.dev/pian ，手机相机或浏览器扫上面的二维码即可，**不需要登录、不需要安装、不需要自备 API Key**。
+- 网址：https://bianzithai.pages.dev/pian-v1 （冻结的参赛版本），手机相机或浏览器扫上面的二维码即可，**不需要登录、不需要安装、不需要自备 API Key**。
 - 请用手机浏览器（Safari / Chrome）打开；微信内置浏览器里相机和定位可能用不了。
 - 最短体验路径（约 1 分钟，没在泰国、手边没照片也能走完）：
   1. 首页点「郑王庙」→ 看规矩和 3 张机位卡；
@@ -34,7 +34,7 @@
 | 看构图 `POST /api/pian/look` | qwen3-vl-plus | 4.6 秒 | 我看到：郑王庙主塔夜景，两侧配殿亮灯，地面反光，左上角有树枝遮挡；3 分；建议：往塔方向走近3步，手机放低15度朝上拍；左手拨开左上角树枝，让塔尖完整露出；检查塔尖是否被切掉，若切了就再退半步 |
 | 挑图 + 文案 `POST /api/pian/pick` | qwen3-vl-plus → qwen3.8-flash | 13.9 秒 | 5 张里选出第 1、5、2 张；封面理由：主体突出、黄金灯光+倒影构图完美，小红书封面吸睛首选；标题之一：曼谷三日，把寺庙走了一遍🛕 |
 
-百炼调用的代码位置，可直接核对：[`functions/api/pian/look.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/api/pian/look.js)、[`functions/api/pian/pick.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/api/pian/pick.js)、[`functions/_lib/bailian.js`](https://github.com/bianzigege/chupian-dazi/blob/main/functions/_lib/bailian.js)（OpenAI 兼容接口 `/compatible-mode/v1/chat/completions`）。
+百炼调用的代码位置，可直接核对：[`functions/api/pian/look.js`](https://github.com/bianzigege/chupian-dazi/blob/9d59527/functions/api/pian/look.js)、[`functions/api/pian/pick.js`](https://github.com/bianzigege/chupian-dazi/blob/9d59527/functions/api/pian/pick.js)、[`functions/_lib/bailian.js`](https://github.com/bianzigege/chupian-dazi/blob/9d59527/functions/_lib/bailian.js)（OpenAI 兼容接口 `/compatible-mode/v1/chat/completions`）。
 
 **关于可用性的说明**：12 月 4 日的每日自检发现百炼文本模型返回「免费额度用完」（控制台里该模型的「用完即停」开关导致，不是代码问题），当天已关闭该开关并恢复，今天（12 月 8 日）复测正常。如果评审在 12 月 4 日之前体验时遇到「挑图 + 文案」失败，烦请重新体验一次。
 
@@ -147,14 +147,14 @@
 
 ### 最终版本与体验条件
 
-- **最终版本**：线上 Demo https://bianzithai.pages.dev/pian ，代码仓库 main 分支与线上一致。
+- **最终版本**：线上 Demo https://bianzithai.pages.dev/pian-v1 （参赛版本，与提交 `9d59527` 一致）。
 - **登录**：不需要注册和登录。
 - **额度**：百炼调用费用由作者承担，评委不需要自备 API Key。为防滥用，每个 IP 每小时限：看构图 60 次、挑图写文案 12 次。
 - **设备**：建议手机浏览器（Safari / Chrome），需要允许相机；位置提醒需要允许定位。微信内置浏览器里相机和定位可能用不了。**没有相机、手边没有照片也能完整体验**：看构图页有「没在现场？用示例图试试」，挑图页有「手边没照片？用 5 张示例图试试」。
 
 ### 入口与体验步骤
 
-- **在线 Demo**：https://bianzithai.pages.dev/pian
+- **在线 Demo**：https://bianzithai.pages.dev/pian-v1 （参赛版本）
   - 首页点任意地点，看 3 张机位卡和规矩
   - 机位卡上点「举起手机，帮我看构图」，对着任意画面按「帮我看看」（约 4–8 秒），或按「连续看：边挪边看」；不在现场就点「没在现场？用示例图试试」
   - 首页点「已经拍完了？挑图 + 写文案」，选 2–9 张照片（约 20–30 秒）；手边没照片就点「用 5 张示例图试试」
